@@ -29,8 +29,7 @@ React + TypeScript + Vite app demonstrating WebAuthn passkeys as the owner of a 
 ### Key Dependencies
 
 - **abstractionkit** - Safe account abstraction, `SafeAccountV0_3_0`, `CandidePaymaster`
-- **ox** (^0.8.4) - WebAuthn P-256 credential creation and signing
-- **react-faq-component** - FAQ UI
+- **ox** (^1.10.7) - WebAuthn P-256 credential creation and signing
 
 ### Environment Configuration
 

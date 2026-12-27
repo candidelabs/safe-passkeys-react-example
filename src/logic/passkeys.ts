@@ -65,7 +65,11 @@ export type PasskeyLocalStorageFormat = {
 function toLocalStorageFormat(passkey: P256Credential): PasskeyLocalStorageFormat {
   return {
     id: passkey.id,
-    pubkeyCoordinates: passkey.publicKey
+    // ox returns coordinates as hex strings; abstractionkit expects bigints
+    pubkeyCoordinates: {
+      x: BigInt(passkey.publicKey.x),
+      y: BigInt(passkey.publicKey.y),
+    },
   }
 }
 
