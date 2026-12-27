@@ -58,7 +58,7 @@ async function signAndSendUserOp(
   const webauthnSignatureData: WebauthnSignatureData = {
     authenticatorData: Bytes.fromHex(metadata.authenticatorData).buffer as ArrayBuffer,
     clientDataFields: Hex.fromString(fields),
-    rs: [signature.r, signature.s],
+    rs: [BigInt(signature.r), BigInt(signature.s)],
   };
 
   const webauthnSignature = SafeAccount.createWebAuthnSignature(webauthnSignatureData);

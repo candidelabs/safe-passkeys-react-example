@@ -1,4 +1,4 @@
-import Faq from "react-faq-component";
+import "./FaqCard.css";
 
 const data = {
 	title: "Frequently Asked Questions",
@@ -98,32 +98,17 @@ const data = {
 	],
 };
 
-const styles = {
-	bgColor: "#242424",
-	titleTextColor: "white",
-	rowTitleColor: "white",
-	rowContentColor: "white",
-	arrowColor: "white",
-};
-
-const config = {
-	animate: true,
-	arrowIcon: "v",
-	// tabFocus: true
-};
-
 function FaqCard() {
 	return (
-		<div
-			style={{
-				maxWidth: "750px",
-				margin: "70px auto 0 auto",
-				bottom: "0",
-				width: "100%",
-			}}
-		>
-			<Faq data={data} styles={styles} config={config} />
-		</div>
+		<section className="faq">
+			<h2>{data.title}</h2>
+			{data.rows.map(({ title, content }) => (
+				<details key={title}>
+					<summary>{title}</summary>
+					{content}
+				</details>
+			))}
+		</section>
 	);
 }
 
