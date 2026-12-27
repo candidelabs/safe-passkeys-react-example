@@ -68,7 +68,7 @@ function SafeCard({ passkey }: { passkey: PasskeyLocalStorageFormat }) {
 			);
 
 			const paymaster = new CandidePaymaster(paymasterUrl);
-			const [sponsoredOp, sponsor] =
+			const { userOperation: sponsoredOp, sponsorMetadata: sponsor } =
 				await paymaster.createSponsorPaymasterUserOperation(
 					safeAccount,
 					unsignedOp,
